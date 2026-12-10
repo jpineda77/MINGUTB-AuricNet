@@ -1,0 +1,92 @@
+cff-version: 1.2.0
+title: >-
+  Detección de fibrilación auricular en electrocardiogramas de 12
+  derivaciones mediante redes neuronales profundas
+message: >-
+  Si usa este software, estos datos o estos modelos, por favor cite el
+  trabajo como se indica aquí. Si su trabajo se apoya en la base
+  Chapman-Shaoxing, cítela de forma independiente (véase references).
+type: software
+authors:
+  - family-names: Pineda Arregocés
+    given-names: José David
+    affiliation: Universidad Tecnológica de Bolívar
+    country: CO
+repository-code: 'https://github.com/<usuario>/JPINEDAMAESTRIA'
+abstract: >-
+  Herramienta de apoyo diagnóstico que recibe un electrocardiograma de 12
+  derivaciones en cuatro formatos de entrada -CSV de señal, DICOM de forma
+  de onda, imagen y PDF de un trazado impreso- y devuelve la probabilidad
+  de fibrilación auricular, el trazado con los complejos QRS detectados y
+  trece descriptores de variabilidad del intervalo RR. El modelo es una
+  red convolucional residual unidimensional con bloques de atención por
+  canal (SE-ResNet1D) y una rama densa que recibe los descriptores de RR.
+  El repositorio incluye el código, los dos modelos desplegados, los datos
+  derivados, el material de demostración y nueve experimentos que permiten
+  probar el sistema parte por parte.
+keywords:
+  - fibrilación auricular
+  - electrocardiograma
+  - aprendizaje profundo
+  - redes neuronales convolucionales
+  - variabilidad de la frecuencia cardiaca
+  - Pan-Tompkins
+  - digitalización de electrocardiogramas
+  - reproducibilidad
+license: MIT
+license-url: 'https://opensource.org/licenses/MIT'
+version: 1.0.0
+date-released: '2026-12-09'
+references:
+  - type: article
+    title: >-
+      A 12-lead electrocardiogram database for arrhythmia research covering
+      more than 10,000 patients
+    authors:
+      - family-names: Zheng
+        given-names: Jianwei
+      - family-names: Zhang
+        given-names: Jianming
+      - family-names: Danioko
+        given-names: Sidy
+      - family-names: Yao
+        given-names: Hai
+      - family-names: Guo
+        given-names: Hangyuan
+      - family-names: Rakovski
+        given-names: Cyril
+    journal: Scientific Data
+    volume: 7
+    start: 48
+    year: 2020
+    doi: 10.1038/s41597-020-0386-x
+  - type: article
+    title: A Real-Time QRS Detection Algorithm
+    authors:
+      - family-names: Pan
+        given-names: Jiapu
+      - family-names: Tompkins
+        given-names: Willis J.
+    journal: IEEE Transactions on Biomedical Engineering
+    volume: BME-32
+    issue: '3'
+    start: 230
+    end: 236
+    year: 1985
+    doi: 10.1109/TBME.1985.325532
+  - type: conference-paper
+    title: Squeeze-and-Excitation Networks
+    authors:
+      - family-names: Hu
+        given-names: Jie
+      - family-names: Shen
+        given-names: Li
+      - family-names: Sun
+        given-names: Gang
+    collection-title: >-
+      Proceedings of the IEEE Conference on Computer Vision and Pattern
+      Recognition (CVPR)
+    start: 7132
+    end: 7141
+    year: 2018
+    doi: 10.1109/CVPR.2018.00745

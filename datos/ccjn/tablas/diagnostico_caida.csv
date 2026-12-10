@@ -1,0 +1,5 @@
+factor,como se midio,resultado,caida de AUROC atribuida,veredicto
+Factor 1: pasa-bajos 20 Hz del Mindray,ablacion sobre Chapman-Shaoxing,"AUROC 0,9994 -> 0,9994","0,0000",descartado
+Factor 2: resolucion efectiva del papel,ablacion sobre Chapman-Shaoxing,"AUROC 0,9994 -> 0,9989","0,0006",descartado
+Factor 3: digitalizacion real (ida y vuelta),28 registros impresos y releidos,retencion de separacion 98-102 %,~0,descartado
+Factor 4: espectro clinico de la cohorte,comparacion de distribuciones de RR,"d de Cohen pnn50 2,36 -> 0,99","0,205 (el resto)",CONFIRMADO

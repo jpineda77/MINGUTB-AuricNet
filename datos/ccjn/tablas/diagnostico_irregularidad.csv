@@ -1,0 +1,7 @@
+grupo,n,sdnn_mediana,pnn50_mediana,indice_irregularidad_mediana,fc_mediana
+AFIB que el modelo detecta,30,120.8,0.667,0.142,84.6
+AFIB que el modelo pierde,50,51.5,0.279,0.0221,70.2
+ritmo sinusal sin extrasistoles,275,26.0,0.071,0.0149,
+no AFIB con CVP/extrasistoles,43,56.3,0.25,0.0251,
+Chapman-Shaoxing: AFIB (referencia),267,126.1,0.769,0.182,90.0
+Chapman-Shaoxing: no AFIB (referencia),1330,17.6,0.0,0.018,

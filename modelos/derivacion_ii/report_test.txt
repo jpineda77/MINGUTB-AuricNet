@@ -1,0 +1,24 @@
+afib_vs_rest | se_resnet1d | particion: test
+============================================
+  n = 1597   prevalencia = 0.167   umbral = 0.7653
+
+  Independientes del umbral
+  AUROC                  0.9960
+  AUPRC                  0.9763
+  Brier (calibracion)    0.0202
+
+  En el umbral elegido
+  Sensibilidad (AFIB)    0.9738
+  Especificidad (No AFIB) 0.9789
+  VPP                    0.9028
+  VPN                    0.9947
+  F1                     0.9369
+  Exactitud balanceada   0.9764
+  MCC                    0.9247
+  LR+                    46.255
+  LR-                    0.027
+
+  Matriz de confusion
+                      pred No AFIB              pred AFIB
+    real No AFIB         1302                      28
+    real AFIB            7                         260

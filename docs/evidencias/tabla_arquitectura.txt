@@ -1,0 +1,213 @@
+
+====================================================================================================
+MultimodalNet / SE-ResNet1D - doce derivaciones  |  parametros entrenables: 3,482,562
+====================================================================================================
+modulo                                     tipo          entrada            salida                 params
+----------------------------------------------------------------------------------------------------
+backbone.stem.0                            Conv1d        1x12x5000          1x64x2500              11,520
+backbone.stem.1                            BatchNorm1d   1x64x2500          1x64x2500                 128
+backbone.stem.3                            MaxPool1d     1x64x2500          1x64x1250                   0
+backbone.features.0.conv1                  Conv1d        1x64x1250          1x64x1250              28,672
+backbone.features.0.bn1                    BatchNorm1d   1x64x1250          1x64x1250                 128
+backbone.features.0.drop                   Dropout       1x64x1250          1x64x1250                   0
+backbone.features.0.conv2                  Conv1d        1x64x1250          1x64x1250              28,672
+backbone.features.0.bn2                    BatchNorm1d   1x64x1250          1x64x1250                 128
+backbone.features.0.se.fc.0                Linear        1x64               1x8                       520
+backbone.features.0.se.fc.2                Linear        1x8                1x64                      576
+backbone.features.1.conv1                  Conv1d        1x64x1250          1x64x1250              28,672
+backbone.features.1.bn1                    BatchNorm1d   1x64x1250          1x64x1250                 128
+backbone.features.1.drop                   Dropout       1x64x1250          1x64x1250                   0
+backbone.features.1.conv2                  Conv1d        1x64x1250          1x64x1250              28,672
+backbone.features.1.bn2                    BatchNorm1d   1x64x1250          1x64x1250                 128
+backbone.features.1.se.fc.0                Linear        1x64               1x8                       520
+backbone.features.1.se.fc.2                Linear        1x8                1x64                      576
+backbone.features.2.shortcut.0             Conv1d        1x64x1250          1x128x625               8,192
+backbone.features.2.shortcut.1             BatchNorm1d   1x128x625          1x128x625                 256
+backbone.features.2.conv1                  Conv1d        1x64x1250          1x128x625              57,344
+backbone.features.2.bn1                    BatchNorm1d   1x128x625          1x128x625                 256
+backbone.features.2.drop                   Dropout       1x128x625          1x128x625                   0
+backbone.features.2.conv2                  Conv1d        1x128x625          1x128x625             114,688
+backbone.features.2.bn2                    BatchNorm1d   1x128x625          1x128x625                 256
+backbone.features.2.se.fc.0                Linear        1x128              1x16                    2,064
+backbone.features.2.se.fc.2                Linear        1x16               1x128                   2,176
+backbone.features.3.conv1                  Conv1d        1x128x625          1x128x625             114,688
+backbone.features.3.bn1                    BatchNorm1d   1x128x625          1x128x625                 256
+backbone.features.3.drop                   Dropout       1x128x625          1x128x625                   0
+backbone.features.3.conv2                  Conv1d        1x128x625          1x128x625             114,688
+backbone.features.3.bn2                    BatchNorm1d   1x128x625          1x128x625                 256
+backbone.features.3.se.fc.0                Linear        1x128              1x16                    2,064
+backbone.features.3.se.fc.2                Linear        1x16               1x128                   2,176
+backbone.features.4.shortcut.0             Conv1d        1x128x625          1x192x313              24,576
+backbone.features.4.shortcut.1             BatchNorm1d   1x192x313          1x192x313                 384
+backbone.features.4.conv1                  Conv1d        1x128x625          1x192x313             172,032
+backbone.features.4.bn1                    BatchNorm1d   1x192x313          1x192x313                 384
+backbone.features.4.drop                   Dropout       1x192x313          1x192x313                   0
+backbone.features.4.conv2                  Conv1d        1x192x313          1x192x313             258,048
+backbone.features.4.bn2                    BatchNorm1d   1x192x313          1x192x313                 384
+backbone.features.4.se.fc.0                Linear        1x192              1x24                    4,632
+backbone.features.4.se.fc.2                Linear        1x24               1x192                   4,800
+backbone.features.5.conv1                  Conv1d        1x192x313          1x192x313             258,048
+backbone.features.5.bn1                    BatchNorm1d   1x192x313          1x192x313                 384
+backbone.features.5.drop                   Dropout       1x192x313          1x192x313                   0
+backbone.features.5.conv2                  Conv1d        1x192x313          1x192x313             258,048
+backbone.features.5.bn2                    BatchNorm1d   1x192x313          1x192x313                 384
+backbone.features.5.se.fc.0                Linear        1x192              1x24                    4,632
+backbone.features.5.se.fc.2                Linear        1x24               1x192                   4,800
+backbone.features.6.shortcut.0             Conv1d        1x192x313          1x256x157              49,152
+backbone.features.6.shortcut.1             BatchNorm1d   1x256x157          1x256x157                 512
+backbone.features.6.conv1                  Conv1d        1x192x313          1x256x157             344,064
+backbone.features.6.bn1                    BatchNorm1d   1x256x157          1x256x157                 512
+backbone.features.6.drop                   Dropout       1x256x157          1x256x157                   0
+backbone.features.6.conv2                  Conv1d        1x256x157          1x256x157             458,752
+backbone.features.6.bn2                    BatchNorm1d   1x256x157          1x256x157                 512
+backbone.features.6.se.fc.0                Linear        1x256              1x32                    8,224
+backbone.features.6.se.fc.2                Linear        1x32               1x256                   8,448
+backbone.features.7.conv1                  Conv1d        1x256x157          1x256x157             458,752
+backbone.features.7.bn1                    BatchNorm1d   1x256x157          1x256x157                 512
+backbone.features.7.drop                   Dropout       1x256x157          1x256x157                   0
+backbone.features.7.conv2                  Conv1d        1x256x157          1x256x157             458,752
+backbone.features.7.bn2                    BatchNorm1d   1x256x157          1x256x157                 512
+backbone.features.7.se.fc.0                Linear        1x256              1x32                    8,224
+backbone.features.7.se.fc.2                Linear        1x32               1x256                   8,448
+backbone.avg_pool                          AdaptiveAvgPool1d 1x256x157          1x256x1                     0
+backbone.max_pool                          AdaptiveMaxPool1d 1x256x157          1x256x1                     0
+hrv_branch.0                               Linear        1x13               1x32                      448
+hrv_branch.1                               BatchNorm1d   1x32               1x32                       64
+hrv_branch.3                               Dropout       1x32               1x32                        0
+hrv_branch.4                               Linear        1x32               1x32                    1,056
+head.0                                     Linear        1x544              1x128                  69,760
+head.2                                     Dropout       1x128              1x128                       0
+head.3                                     Linear        1x128              1x1                       129
+----------------------------------------------------------------------------------------------------
+  stem                                                     11,648  (  0.3 %)
+  etapa de bloque 1                                       117,392  (  3.4 %)
+  etapa de bloque 2                                       419,360  ( 12.0 %)
+  etapa de bloque 3                                       991,536  ( 28.5 %)
+  etapa de bloque 4                                     1,805,376  ( 51.8 %)
+  cabeza del backbone (sin usar en MultimodalNet)          65,793  (  1.9 %)
+  rama densa de HRV                                         1,568  (  0.0 %)
+  cabeza de fusion                                         69,889  (  2.0 %)
+
+====================================================================================================
+MultimodalNet / SE-ResNet1D - derivacion II  |  parametros entrenables: 3,472,002
+====================================================================================================
+modulo                                     tipo          entrada            salida                 params
+----------------------------------------------------------------------------------------------------
+backbone.stem.0                            Conv1d        1x1x5000           1x64x2500                 960
+backbone.stem.1                            BatchNorm1d   1x64x2500          1x64x2500                 128
+backbone.stem.3                            MaxPool1d     1x64x2500          1x64x1250                   0
+backbone.features.0.conv1                  Conv1d        1x64x1250          1x64x1250              28,672
+backbone.features.0.bn1                    BatchNorm1d   1x64x1250          1x64x1250                 128
+backbone.features.0.drop                   Dropout       1x64x1250          1x64x1250                   0
+backbone.features.0.conv2                  Conv1d        1x64x1250          1x64x1250              28,672
+backbone.features.0.bn2                    BatchNorm1d   1x64x1250          1x64x1250                 128
+backbone.features.0.se.fc.0                Linear        1x64               1x8                       520
+backbone.features.0.se.fc.2                Linear        1x8                1x64                      576
+backbone.features.1.conv1                  Conv1d        1x64x1250          1x64x1250              28,672
+backbone.features.1.bn1                    BatchNorm1d   1x64x1250          1x64x1250                 128
+backbone.features.1.drop                   Dropout       1x64x1250          1x64x1250                   0
+backbone.features.1.conv2                  Conv1d        1x64x1250          1x64x1250              28,672
+backbone.features.1.bn2                    BatchNorm1d   1x64x1250          1x64x1250                 128
+backbone.features.1.se.fc.0                Linear        1x64               1x8                       520
+backbone.features.1.se.fc.2                Linear        1x8                1x64                      576
+backbone.features.2.shortcut.0             Conv1d        1x64x1250          1x128x625               8,192
+backbone.features.2.shortcut.1             BatchNorm1d   1x128x625          1x128x625                 256
+backbone.features.2.conv1                  Conv1d        1x64x1250          1x128x625              57,344
+backbone.features.2.bn1                    BatchNorm1d   1x128x625          1x128x625                 256
+backbone.features.2.drop                   Dropout       1x128x625          1x128x625                   0
+backbone.features.2.conv2                  Conv1d        1x128x625          1x128x625             114,688
+backbone.features.2.bn2                    BatchNorm1d   1x128x625          1x128x625                 256
+backbone.features.2.se.fc.0                Linear        1x128              1x16                    2,064
+backbone.features.2.se.fc.2                Linear        1x16               1x128                   2,176
+backbone.features.3.conv1                  Conv1d        1x128x625          1x128x625             114,688
+backbone.features.3.bn1                    BatchNorm1d   1x128x625          1x128x625                 256
+backbone.features.3.drop                   Dropout       1x128x625          1x128x625                   0
+backbone.features.3.conv2                  Conv1d        1x128x625          1x128x625             114,688
+backbone.features.3.bn2                    BatchNorm1d   1x128x625          1x128x625                 256
+backbone.features.3.se.fc.0                Linear        1x128              1x16                    2,064
+backbone.features.3.se.fc.2                Linear        1x16               1x128                   2,176
+backbone.features.4.shortcut.0             Conv1d        1x128x625          1x192x313              24,576
+backbone.features.4.shortcut.1             BatchNorm1d   1x192x313          1x192x313                 384
+backbone.features.4.conv1                  Conv1d        1x128x625          1x192x313             172,032
+backbone.features.4.bn1                    BatchNorm1d   1x192x313          1x192x313                 384
+backbone.features.4.drop                   Dropout       1x192x313          1x192x313                   0
+backbone.features.4.conv2                  Conv1d        1x192x313          1x192x313             258,048
+backbone.features.4.bn2                    BatchNorm1d   1x192x313          1x192x313                 384
+backbone.features.4.se.fc.0                Linear        1x192              1x24                    4,632
+backbone.features.4.se.fc.2                Linear        1x24               1x192                   4,800
+backbone.features.5.conv1                  Conv1d        1x192x313          1x192x313             258,048
+backbone.features.5.bn1                    BatchNorm1d   1x192x313          1x192x313                 384
+backbone.features.5.drop                   Dropout       1x192x313          1x192x313                   0
+backbone.features.5.conv2                  Conv1d        1x192x313          1x192x313             258,048
+backbone.features.5.bn2                    BatchNorm1d   1x192x313          1x192x313                 384
+backbone.features.5.se.fc.0                Linear        1x192              1x24                    4,632
+backbone.features.5.se.fc.2                Linear        1x24               1x192                   4,800
+backbone.features.6.shortcut.0             Conv1d        1x192x313          1x256x157              49,152
+backbone.features.6.shortcut.1             BatchNorm1d   1x256x157          1x256x157                 512
+backbone.features.6.conv1                  Conv1d        1x192x313          1x256x157             344,064
+backbone.features.6.bn1                    BatchNorm1d   1x256x157          1x256x157                 512
+backbone.features.6.drop                   Dropout       1x256x157          1x256x157                   0
+backbone.features.6.conv2                  Conv1d        1x256x157          1x256x157             458,752
+backbone.features.6.bn2                    BatchNorm1d   1x256x157          1x256x157                 512
+backbone.features.6.se.fc.0                Linear        1x256              1x32                    8,224
+backbone.features.6.se.fc.2                Linear        1x32               1x256                   8,448
+backbone.features.7.conv1                  Conv1d        1x256x157          1x256x157             458,752
+backbone.features.7.bn1                    BatchNorm1d   1x256x157          1x256x157                 512
+backbone.features.7.drop                   Dropout       1x256x157          1x256x157                   0
+backbone.features.7.conv2                  Conv1d        1x256x157          1x256x157             458,752
+backbone.features.7.bn2                    BatchNorm1d   1x256x157          1x256x157                 512
+backbone.features.7.se.fc.0                Linear        1x256              1x32                    8,224
+backbone.features.7.se.fc.2                Linear        1x32               1x256                   8,448
+backbone.avg_pool                          AdaptiveAvgPool1d 1x256x157          1x256x1                     0
+backbone.max_pool                          AdaptiveMaxPool1d 1x256x157          1x256x1                     0
+hrv_branch.0                               Linear        1x13               1x32                      448
+hrv_branch.1                               BatchNorm1d   1x32               1x32                       64
+hrv_branch.3                               Dropout       1x32               1x32                        0
+hrv_branch.4                               Linear        1x32               1x32                    1,056
+head.0                                     Linear        1x544              1x128                  69,760
+head.2                                     Dropout       1x128              1x128                       0
+head.3                                     Linear        1x128              1x1                       129
+----------------------------------------------------------------------------------------------------
+  stem                                                      1,088  (  0.0 %)
+  etapa de bloque 1                                       117,392  (  3.4 %)
+  etapa de bloque 2                                       419,360  ( 12.1 %)
+  etapa de bloque 3                                       991,536  ( 28.6 %)
+  etapa de bloque 4                                     1,805,376  ( 52.0 %)
+  cabeza del backbone (sin usar en MultimodalNet)          65,793  (  1.9 %)
+  rama densa de HRV                                         1,568  (  0.0 %)
+  cabeza de fusion                                         69,889  (  2.0 %)
+
+====================================================================================================
+CAMPO RECEPTIVO DE LA RAMA CONVOLUCIONAL (ruta principal)
+====================================================================================================
+capa                                       k   s   RF (muestras)    salto    RF (ms)
+----------------------------------------------------------------------------------------------------
+stem.conv                                 15   2              15        2       30.0
+stem.maxpool                               3   2              19        4       38.0
+etapa1.bloque1.conv1                       7   1              43        4       86.0
+etapa1.bloque1.conv2                       7   1              67        4      134.0
+etapa1.bloque2.conv1                       7   1              91        4      182.0
+etapa1.bloque2.conv2                       7   1             115        4      230.0
+etapa2.bloque1.conv1                       7   2             139        8      278.0
+etapa2.bloque1.conv2                       7   1             187        8      374.0
+etapa2.bloque2.conv1                       7   1             235        8      470.0
+etapa2.bloque2.conv2                       7   1             283        8      566.0
+etapa3.bloque1.conv1                       7   2             331       16      662.0
+etapa3.bloque1.conv2                       7   1             427       16      854.0
+etapa3.bloque2.conv1                       7   1             523       16     1046.0
+etapa3.bloque2.conv2                       7   1             619       16     1238.0
+etapa4.bloque1.conv1                       7   2             715       32     1430.0
+etapa4.bloque1.conv2                       7   1             907       32     1814.0
+etapa4.bloque2.conv1                       7   1           1,099       32     2198.0
+etapa4.bloque2.conv2                       7   1           1,291       32     2582.0
+
+====================================================================================================
+BaselineCNN  |  parametros entrenables: 348,865
+  conv1      k=15  s=1  RF=    15 muestras =   30.0 ms
+  pool1      k=2   s=2  RF=    16 muestras =   32.0 ms
+  conv2      k=11  s=1  RF=    36 muestras =   72.0 ms
+  pool2      k=2   s=2  RF=    38 muestras =   76.0 ms
+  conv3      k=7   s=1  RF=    62 muestras =  124.0 ms
+BaselineCNN + HRV  |  parametros: 387,554
+SE-ResNet1D sin HRV  |  parametros: 3,411,105
+SE-ResNet1D sin HRV, derivacion II  |  parametros: 3,400,545

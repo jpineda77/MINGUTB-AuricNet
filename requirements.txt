@@ -1,0 +1,23 @@
+# Versiones verificadas contra el entorno de trabajo (Python 3.11, Apple M2).
+torch>=2.2
+numpy>=1.24,<2.0
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.2
+matplotlib>=3.7
+openpyxl>=3.0
+
+# Aplicacion web. Flask y no FastAPI: FastAPI exige pydantic >= 2 y el entorno
+# de trabajo tiene la 1.10, de modo que instalarlo actualizaria pydantic en el
+# entorno base de Anaconda con riesgo de romper Spyder.
+flask>=2.2
+pydicom>=3.0        # lectura de ECG en DICOM (IOD de forma de onda)
+
+# Digitalizacion de ECG desde papel (afdet/image_io.py). Sin estas dos, la
+# aplicacion arranca pero rechaza cualquier PDF o imagen.
+pymupdf>=1.24       # extraccion vectorial de trazos desde PDF
+scikit-image>=0.20  # umbralizado de Otsu y limpieza morfologica del raster
+pillow>=9.0
+
+# Solo para tools/md_a_pdf.py (generar el PDF del README).
+markdown>=3.4

@@ -1,0 +1,81 @@
+{
+  "fecha": "2026-12-09T23:04:56+00:00",
+  "modo": "aplicado",
+  "rangos_de_edad": [
+    "<18",
+    "18-29",
+    "30-44",
+    "45-59",
+    "60-74",
+    "75-89",
+    "90+"
+  ],
+  "tablas": [
+    {
+      "archivo": "cohorte_ccjn.csv",
+      "filas": 528,
+      "edades_agrupadas": 0,
+      "respaldo": null
+    },
+    {
+      "archivo": "diagnostico_caida.csv",
+      "filas": 4,
+      "edades_agrupadas": 0
+    },
+    {
+      "archivo": "diagnostico_irregularidad.csv",
+      "filas": 6,
+      "edades_agrupadas": 0
+    },
+    {
+      "archivo": "predicciones_ccjn.csv",
+      "filas": 528,
+      "edades_agrupadas": 0
+    },
+    {
+      "archivo": "recalibracion_umbral.csv",
+      "filas": 4,
+      "edades_agrupadas": 0
+    },
+    {
+      "archivo": "revision_cardiologo.csv",
+      "filas": 124,
+      "edades_agrupadas": 0
+    },
+    {
+      "archivo": "verificacion_phi.csv",
+      "filas": 528,
+      "edades_agrupadas": 0
+    },
+    {
+      "archivo": "verificacion_phi_imagenes.csv",
+      "filas": 528,
+      "edades_agrupadas": 0
+    }
+  ],
+  "k_anonimidad": {
+    "columnas": [
+      "edad",
+      "sexo",
+      "anio_mes"
+    ],
+    "combinaciones": 26,
+    "k_minimo": 1,
+    "combinaciones_unicas": 1,
+    "ejemplos_unicos": [
+      {
+        "edad": "45-59",
+        "sexo": "",
+        "anio_mes": ""
+      }
+    ]
+  },
+  "supresion": {
+    "suprimidos": {
+      "edad": 1
+    },
+    "celdas_suprimidas": 1,
+    "k_final": 2,
+    "combinaciones_unicas_restantes": 0
+  }
+}

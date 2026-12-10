@@ -1,0 +1,21 @@
+archivo,ritmo_real,clase_real,registro_origen,prediccion_desde_pdf,probabilidad_AFIB,umbral,acierta,nota
+ecg_01.pdf,SVT,No AFIB,MUSE_20180113_171618_87000,No AFIB,0.0,0.7653,True,caso representativo
+ecg_02.pdf,SR,No AFIB,MUSE_20180210_132220_57000,No AFIB,0.0,0.7653,True,caso representativo
+ecg_03.pdf,SB,No AFIB,MUSE_20180113_180107_05000,No AFIB,0.0,0.7653,True,caso representativo
+ecg_04.pdf,AFIB,AFIB,MUSE_20180112_133929_77000,AFIB,0.9995,0.7653,True,caso representativo
+ecg_05.pdf,AF,No AFIB,MUSE_20180712_152454_20000,No AFIB,0.0,0.7653,True,caso representativo
+ecg_06.pdf,AFIB,AFIB,MUSE_20180712_160211_84000,AFIB,0.9925,0.7653,True,caso representativo
+ecg_07.pdf,AFIB,AFIB,MUSE_20180113_123808_76000,AFIB,0.9957,0.7653,True,caso representativo
+ecg_08.pdf,AFIB,AFIB,MUSE_20180116_121343_86000,AFIB,0.9984,0.7653,True,caso representativo
+ecg_09.pdf,ST,No AFIB,MUSE_20180114_071205_94000,No AFIB,0.0,0.7653,True,caso representativo
+ecg_10.pdf,AFIB,AFIB,MUSE_20180118_172301_91000,AFIB,0.9993,0.7653,True,caso representativo
+ecg_11.pdf,AFIB,AFIB,MUSE_20180118_132057_16000,No AFIB,0.0019,0.7653,False,falso negativo: el modelo la pierde
+ecg_12.pdf,AFIB,AFIB,MUSE_20180113_185245_64000,No AFIB,0.0957,0.7653,False,falso negativo: el modelo la pierde
+ecg_13.pdf,AFIB,AFIB,MUSE_20180120_120932_21000,AFIB,0.8203,0.7653,True,limitrofe: acierta por poco
+ecg_14.pdf,AFIB,AFIB,MUSE_20180116_174846_79000,AFIB,0.7823,0.7653,True,limitrofe: acierta por poco
+ecg_15.pdf,AFIB,AFIB,MUSE_20180112_124407_61000,AFIB,0.9995,0.7653,True,AFIB clara
+ecg_16.pdf,AF,No AFIB,MUSE_20180112_133355_51000,AFIB,0.8225,0.7653,False,flutter: FALSO POSITIVO
+ecg_17.pdf,AF,No AFIB,MUSE_20180112_170308_18000,AFIB,0.8803,0.7653,False,flutter: FALSO POSITIVO
+ecg_18.pdf,AF,No AFIB,MUSE_20180712_153925_17000,AFIB,0.936,0.7653,False,flutter: FALSO POSITIVO
+ecg_19.pdf,AT,No AFIB,MUSE_20180114_171440_42000,No AFIB,0.0,0.7653,True,taquicardia auricular
+ecg_20.pdf,SA,No AFIB,MUSE_20180116_181550_22000,No AFIB,0.0,0.7653,True,arritmia sinusal

@@ -1,0 +1,82 @@
+DETECCION DE FIBRILACION AURICULAR EN ECG
+Herramienta de apoyo - Trabajo de maestria
+Universidad Tecnologica de Bolivar - Jose David Pineda Arregoces
+
+
+COMO ABRIRLA
+------------
+
+En macOS: doble clic en  ABRIR APP.command
+En Windows: doble clic en  abrir_app.bat
+
+Se abre una ventana de terminal (dejala abierta) y el navegador con la app.
+Al terminar, cierra la ventana de la terminal.
+
+La primera vez macOS puede decir que no puede verificar el archivo. Entonces:
+clic derecho sobre ABRIR APP.command > Abrir > Abrir.
+
+Si prefieres no usar el lanzador, puedes abrir index.html con doble clic. La app
+funciona igual, solo que el navegador no le deja leer el modelo por su cuenta y
+te pedira elegir el archivo modelos/modelo_doce.onnx con un selector.
+
+
+QUE NECESITA
+------------
+
+Nada. No hay que instalar Python, ni PyTorch, ni conexion a internet. El modelo
+y el motor de inferencia van dentro de esta carpeta y todo el calculo ocurre en
+el navegador: ninguna señal de ningun paciente sale del computador.
+
+
+QUE PUEDE RECIBIR
+-----------------
+
+  - CSV de 5.000 filas x 12 columnas  (10 s a 500 Hz, el formato del dataset).
+    Acepta el archivo con cabecera de derivaciones y sin ella, y tambien
+    transpuesto (12 filas x 5.000 columnas).
+
+  - CSV de una sola columna con la derivacion II: lo que entrega un Holter o la
+    tira de ritmo de un ECG impreso ya digitalizada. En ese caso la app cambia
+    sola al modelo de derivacion II.
+
+  - Los nueve registros de ejemplo que trae incorporados, uno por cada ritmo
+    presente en el conjunto de prueba.
+
+En la carpeta ejemplos/ estan esos mismos nueve registros como CSV, para probar
+la via de subida de archivo.
+
+Lo que NO puede recibir aqui es un PDF o una foto de un ECG impreso: la
+digitalizacion de papel vive en el pipeline de Python (afdet/image_io.py) y no
+es portable al navegador. Para eso esta la version con servidor:
+
+    cd af_detection
+    python -m webapp.app --task afib_vs_rest
+
+
+LOS DOS MODELOS
+---------------
+
+Son dos modelos para dos entradas distintas, no uno mejor que el otro.
+
+  modelo_doce.onnx   12 derivaciones. Corrida afib_vs_rest__se_resnet1d_hrv__
+                     entregable. AUROC 0,9967 en test, umbral 0,3875.
+
+  modelo_der2.onnx   Derivacion II sola. Corrida afib_vs_rest__se_resnet1d_
+                     hrv_II__seed5. AUROC 0,9960 en test, umbral 0,7653.
+                     Es el que se uso en la validacion externa sobre la cohorte
+                     de la Clinica Cardiovascular Jesus de Nazareth.
+
+Los dos son exactamente los pesos entrenados, exportados a ONNX. La diferencia
+maxima medida entre la salida de ONNX y la de PyTorch es de 2,4e-4 en el logit.
+El preprocesamiento del navegador (deteccion de picos R y las 13 features de
+variabilidad del RR) reproduce el de Python de forma exacta: picos R identicos y
+features con error relativo por debajo de 1e-6 en los nueve registros.
+
+
+ADVERTENCIA
+-----------
+
+Es una herramienta de investigacion. No es un dispositivo medico y no sustituye
+la lectura de un especialista. Sobre flutter auricular este modelo marca
+positivo el 41 % de las veces: ante un trazado con sospecha de flutter, su
+resultado no decide nada.

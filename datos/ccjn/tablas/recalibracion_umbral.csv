@@ -1,0 +1,5 @@
+escenario,umbral_prob,sensibilidad,especificidad,vpp,vp,fn,fp
+umbral original (Chapman-Shaoxing),0.7653,0.375,0.987,0.882,30,50,4
+"recalibrado, validacion cruzada por paciente",,0.575,0.893,0.575,46,34,34
+recalibrado in-sample (techo optimista),,0.588,0.934,0.691,47,33,21
+"criterio de cribado, sensibilidad 0,90",,0.912,0.327,0.254,73,7,214

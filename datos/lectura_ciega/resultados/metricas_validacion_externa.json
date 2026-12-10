@@ -1,0 +1,135 @@
+{
+ "diseno": {
+  "celdas": {
+   "con_ritmo_equipo-_modelo-": 314,
+   "con_ritmo_equipo+_modelo-": 50,
+   "sin_ritmo_equipo-_modelo-": 80,
+   "sin_ritmo_equipo+_modelo-": 6,
+   "con_ritmo_equipo+_modelo+": 30,
+   "sin_ritmo_equipo-_modelo+": 13,
+   "sin_ritmo_equipo+_modelo+": 3,
+   "con_ritmo_equipo-_modelo+": 4
+  },
+  "pesos": {
+   "con_ritmo_equipo-_modelo-": 8.263157894736842,
+   "con_ritmo_equipo+_modelo-": 1.0,
+   "con_ritmo_equipo+_modelo+": 15.0,
+   "sin_ritmo_equipo-_modelo-": 6.666666666666667,
+   "sin_ritmo_equipo-_modelo+": 1.0833333333333333,
+   "sin_ritmo_equipo+_modelo+": 1.0,
+   "con_ritmo_equipo-_modelo+": 1.3333333333333333
+  },
+  "celdas_sin_lectura": [
+   "sin_ritmo_equipo+_modelo-"
+  ],
+  "registros_representados": 494,
+  "sin_digitalizar": 28
+ },
+ "muestra": {
+  "leidos": 124,
+  "evaluables": 120,
+  "pacientes": 84,
+  "fa_confirmada": 2
+ },
+ "equipo": {
+  "vpp_crudo": 0.03636363636363636,
+  "ic_crudo": [
+   0.010029330855724924,
+   0.1232369297490173
+  ],
+  "vpp_cohorte": 0.07510764249544764,
+  "ic_cohorte": [
+   0.0176781867473154,
+   0.2841509842628609
+  ],
+  "marcados_leidos": 55,
+  "confirmados": 2
+ },
+ "modelo": {
+  "crudo": {
+   "vp": 1.0,
+   "fp": 19.0,
+   "vn": 99.0,
+   "fn": 1.0,
+   "especificidad": 0.8389830508474576,
+   "vpp": 0.05,
+   "prevalencia": 0.016666666666666666,
+   "n": 120.0
+  },
+  "especificidad_cohorte": 0.9075311408074334,
+  "ic_especificidad": [
+   0.8973314465652604,
+   0.9414004255619044
+  ],
+  "vpp_cohorte": 0.11604146765440185,
+  "ic_vpp": [
+   0.023801758088209026,
+   0.4621246236540793
+  ]
+ },
+ "prevalencia": {
+  "confirmados": 2,
+  "estimada": 0.03335390807903122,
+  "ic": [
+   0.009256062219576032,
+   0.09019864146504102
+  ],
+  "registros_estimados": 16.476830591041423
+ },
+ "kappa": {
+  "equipo_especialista": 0.03927492447129919,
+  "modelo_especialista": 0.06250000000000039,
+  "modelo_equipo_cohorte": 0.39768976897689723
+ },
+ "registros_a_aclarar": [
+  {
+   "seudonimo": "CCJN-0006_01",
+   "motivo": "marcado 'no evaluable' pero con calidad 'Buena' y ritmo 'Ritmo de la union'",
+   "prob_modelo": 0.5357656478881836,
+   "equipo": "Considerar flúter/Fibrilacion ventricular"
+  },
+  {
+   "seudonimo": "CCJN-0006_02",
+   "motivo": "marcado 'no evaluable' pero con calidad 'Buena' y ritmo 'Ritmo de la union'",
+   "prob_modelo": 0.9000752568244934,
+   "equipo": "Considerar flúter/Fibrilacion ventricular"
+  },
+  {
+   "seudonimo": "CCJN-0006_03",
+   "motivo": "marcado 'no evaluable' pero con calidad 'Buena' y ritmo 'Ritmo de la union'",
+   "prob_modelo": 0.32845181226730347,
+   "equipo": "Considerar flúter/Fibrilacion ventricular"
+  },
+  {
+   "seudonimo": "CCJN-0183_05",
+   "motivo": "ritmo 'No evaluable' pero respondio 'No' a fibrilacion",
+   "prob_modelo": 0.9840991497039795,
+   "equipo": "Considerar flúter/Fibrilacion ventricular"
+  },
+  {
+   "seudonimo": "CCJN-0027_02",
+   "motivo": "calidad 'Insuficiente' pero respondio 'No' a fibrilacion",
+   "prob_modelo": 0.9564113020896912,
+   "equipo": "Taquicardia sinusal | Considerar anomalía auricula"
+  },
+  {
+   "seudonimo": "CCJN-0180_01",
+   "motivo": "calidad 'Insuficiente' pero respondio 'No' a fibrilacion",
+   "prob_modelo": 0.6490068435668945,
+   "equipo": "Fibrilacion auricular con CVP conducción ventribul"
+  },
+  {
+   "seudonimo": "CCJN-0068_01",
+   "motivo": "respondio 'Si' a fibrilacion pero el ritmo principal que anoto es 'Otro'",
+   "prob_modelo": 0.015625281259417534,
+   "equipo": "Probable Fibrilacion auricular con respuesta ventr"
+  }
+ ],
+ "umbral": 0.7653,
+ "no_se_reporta": [
+  "sensibilidad del modelo",
+  "sensibilidad del equipo",
+  "VPN del equipo",
+  "kappa modelo/equipo sobre la muestra"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "doce": {
+  "archivo": "modelo_doce.onnx",
+  "run": "afib_vs_rest__se_resnet1d_hrv__entregable",
+  "tarea": "afib_vs_rest",
+  "clases": [
+   "No AFIB",
+   "AFIB"
+  ],
+  "umbral": 0.38746777176856995,
+  "derivaciones": "las 12",
+  "indices_derivaciones": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "n_muestras": 5000,
+  "fs": 500,
+  "normalizacion": "zscore",
+  "fuente_senal": "denoised",
+  "parametros": 3482562,
+  "bytes": 13679862,
+  "auroc": 0.9967
+ },
+ "der2": {
+  "archivo": "modelo_der2.onnx",
+  "run": "afib_vs_rest__se_resnet1d_hrv_II__seed5",
+  "tarea": "afib_vs_rest",
+  "clases": [
+   "No AFIB",
+   "AFIB"
+  ],
+  "umbral": 0.7653212547302246,
+  "derivaciones": [
+   "II"
+  ],
+  "indices_derivaciones": [
+   1
+  ],
+  "n_muestras": 5000,
+  "fs": 500,
+  "normalizacion": "zscore",
+  "fuente_senal": "denoised",
+  "parametros": 3472002,
+  "bytes": 13637620,
+  "auroc": 0.996
+ }
+}

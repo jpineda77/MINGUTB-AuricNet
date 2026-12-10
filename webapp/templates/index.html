@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if tarea == 'afib_vs_rest' %}Detección de fibrilación auricular{% else %}Clasificación de arritmias auriculares{% endif %} en ECG</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232C4293'/%3E%3Cpath d='M3 17h5l2.5-7 3 14 3.5-9 2 4h9' fill='none' stroke='%232CB5E0' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+  <div class="cab">
+    <div>
+      <h1>{% if tarea == 'afib_vs_rest' %}Detección de fibrilación auricular{% else %}Clasificación de arritmias auriculares{% endif %} en ECG</h1>
+      <p class="sub">Herramienta de apoyo · modelo <code>{{ modelo }}</code>{% if usa_hrv %}
+        + variabilidad del RR{% endif %} · tarea <code>{{ tarea }}</code> ·
+        el archivo se procesa en este computador y no se guarda</p>
+    </div>
+    <div class="inst">
+      Universidad Tecnológica de Bolívar<br>
+      Maestría en Ingeniería · José David Pineda Arregocés
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- El texto de alcance es la pieza mas importante de la interfaz y depende
+       de la tarea: lo que hay que advertir de un clasificador AF/AFIB no tiene
+       nada que ver con lo que hay que advertir de un detector de FA. Viene de
+       ALCANCE en app.py. -->
+  <section class="tarjeta alcance">
+    <h2>{{ alcance.titulo }}</h2>
+    <p class="responde">{{ alcance.responde | safe }}</p>
+    <p class="limite">{{ alcance.limite | safe }}</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Señal de ECG</h2>
+    <div class="zona" id="zona">
+      <div class="icono">↑</div>
+      <p>Arrastra un archivo aquí o <b>haz clic para elegirlo</b></p>
+      <p class="fmt">
+        <code>CSV</code> 5.000 filas × 12 columnas, 10 s a 500 Hz ·
+        <code>DICOM</code> waveform de ECG, cualquier frecuencia; se acepta con
+        8 derivaciones y se reconstruyen las restantes ·
+        <code>PDF</code> o <code>imagen</code> de un ECG impreso — con las
+        reservas que la propia página indica al mostrar el resultado
+      </p>
+      <input type="file" id="archivo" hidden
+             accept=".csv,.txt,.dcm,.pdf,.jpg,.jpeg,.png,application/dicom,application/pdf,image/*">
+    </div>
+    <div id="avisos"></div>
+  </section>
+
+  <div id="resultado" hidden>
+
+    <!-- ------------------------------------------------ origen digitalizado -->
+    <section class="tarjeta" id="t_imagen" hidden>
+      <div class="cab-tarjeta">
+        <h3>Digitalización desde imagen</h3>
+        <span class="sello imagen" id="sello_imagen">imagen</span>
+      </div>
+      <div id="aviso_imagen"></div>
+      <div class="meta" id="meta_imagen"></div>
+      <p class="nota"><strong>Verifica la extracción antes de creerte el
+        resultado.</strong> La línea azul es lo que el sistema leyó del papel. Si se
+        aparta del trazado impreso, salta a una línea de la cuadrícula o pierde algún
+        tramo, la clasificación no vale.</p>
+      <img id="preview" hidden alt="Trazado extraído sobre la imagen original">
+    </section>
+
+    <section class="tarjeta" id="t_dicom" hidden>
+      <div class="cab-tarjeta">
+        <h3>Origen DICOM</h3>
+        <span class="sello dicom">DICOM</span>
+      </div>
+      <p class="nota">Solo se leen metadatos técnicos. El archivo contiene además
+        nombre, documento y fecha de nacimiento del paciente: no se leen, no se
+        muestran y no se registran.</p>
+      <div class="meta" id="meta_dicom"></div>
+    </section>
+
+    <!-- --------------------------------------------------------- veredicto -->
+    <section class="tarjeta">
+      <div class="cab-tarjeta">
+        <h2 style="margin:0">Resultado</h2>
+        <span class="sello" id="sello_formato"></span>
+      </div>
+      <div class="veredicto" style="margin-top:14px">
+        <div class="aguja">
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <circle cx="65" cy="65" r="55" fill="none" stroke="var(--linea2)" stroke-width="11"/>
+            <circle id="arco" cx="65" cy="65" r="55" fill="none" stroke="var(--dato)"
+                    stroke-width="11" stroke-dasharray="345.6" stroke-dashoffset="345.6"/>
+          </svg>
+          <div class="val"><div class="p" id="prob">—</div><div class="l">probabilidad</div></div>
+        </div>
+        <div class="texto">
+          <p class="clase" id="clase">—</p>
+          <p class="expl" id="expl"></p>
+          <div class="barra">
+            <div class="pista"><div class="lleno" id="lleno" style="width:0"></div>
+              <div class="umbral" id="marca_umbral"></div></div>
+            <div class="pies"><span>0</span><span id="pie_umbral"></span><span>1</span></div>
+          </div>
+          <div class="fragil" id="fragil" hidden></div>
+        </div>
+      </div>
+      <div class="ficha" id="ficha"></div>
+      <p class="nota" id="motivo_modelo"></p>
+    </section>
+
+    <!-- ----------------------------------------------------------- trazado -->
+    <section class="tarjeta">
+      <div class="cab-trazado">
+        <h2 style="margin:0">Trazado</h2>
+        <label class="conmutador">
+          <input type="checkbox" id="ver_picos" checked> Marcar picos R detectados
+        </label>
+      </div>
+      <p class="nota">{{ notas.trazado | safe }}</p>
+      <canvas id="lienzo" height="900"></canvas>
+      <p class="leyenda"><i></i> picos R detectados · trazado decimado a 250 Hz
+         para el dibujo; el modelo recibe la señal completa a 500 Hz</p>
+    </section>
+
+    <!-- --------------------------------------------------------------- hrv -->
+    <section class="tarjeta" id="t_hrv">
+      <h2>Variabilidad del intervalo RR</h2>
+      <p class="nota">{{ notas.hrv | safe }}</p>
+      <div id="fiabilidad"></div>
+      <table id="tabla_hrv"><thead>
+        <tr><th>Descriptor</th><th style="text-align:right">Valor</th><th>Qué mide</th></tr>
+      </thead><tbody></tbody></table>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <p class="descargo">
+    <strong>Herramienta de investigación.</strong> No es un dispositivo médico, no
+    está validada clínicamente y no debe usarse para decisiones asistenciales. El
+    modelo se entrenó y evaluó sobre una única cohorte hospitalaria china; su
+    rendimiento en otra población, otro electrocardiógrafo u otro protocolo de
+    adquisición no está caracterizado.
+  </p>
+  <p class="descargo">Los archivos se procesan en el servidor local y no se almacenan.</p>
+</footer>
+
+<div class="estado" id="estado"><div class="giro"></div><span id="estado_txt"></span></div>
+
+<script>
+  /* Lo que el servidor ya sabe al renderizar, para no pedirlo otra vez. */
+  const CLASES = {{ clases | tojson }};
+  const UMBRAL = {{ umbral }};
+  const TAREA  = {{ tarea | tojson }};
+</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
